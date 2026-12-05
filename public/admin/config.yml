@@ -1,0 +1,39 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 9ae62f33-b33e-4e4f-8822-2027d4922407
+
+media_folder: public/images/blog
+public_folder: /Mon-Portfolio/images/blog
+
+collections:
+  - name: blog
+    label: Articles du blog
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Auteur", name: "author", widget: "string" }
+      - { label: "Biographie de l'auteur", name: "authorBio", widget: "text", required: false }
+      - label: "Catégorie"
+        name: "category"
+        widget: "select"
+        options:
+          - "Software Engineering"
+          - "Artificial Intelligence"
+          - "Projects & Entrepreneurship"
+          - "Personal Insights"
+      - { label: "Date", name: "date", widget: "datetime" }
+      - label: "Langue"
+        name: "language"
+        widget: "select"
+        options:
+          - { label: "Français", value: "fr" }
+          - { label: "Anglais", value: "en" }
+      - { label: "Image de couverture", name: "cover", widget: "string", required: false }
+      - { label: "Article à la une", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Brouillon", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Temps de lecture (minutes)", name: "readingTime", widget: "number", required: false }
+      - { label: "Article invité", name: "guest", widget: "boolean", default: false, required: false }
